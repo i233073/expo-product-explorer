@@ -1,5 +1,6 @@
 import { Image } from 'expo-image';
 import { SymbolView } from 'expo-symbols';
+import { useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -11,7 +12,18 @@ import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
+const categories = ['All', 'Electronics', 'Home'] as const;
+type Category = (typeof categories)[number];
+
+const products = [
+  { name: 'Wireless Headphones', category: 'Electronics', price: '$79' },
+  { name: 'Desk Lamp', category: 'Home', price: '$35' },
+  { name: 'Portable Speaker', category: 'Electronics', price: '$59' },
+  { name: 'Ceramic Mug Set', category: 'Home', price: '$24' },
+];
+
 export default function TabTwoScreen() {
+  const [selectedCategory, setSelectedCategory] = useState<Category>('All');
   const safeAreaInsets = useSafeAreaInsets();
   const insets = {
     ...safeAreaInsets,
@@ -56,6 +68,60 @@ export default function TabTwoScreen() {
               </ThemedView>
             </Pressable>
           </ExternalLink>
+        </ThemedView>
+
+        <ThemedView style={styles.productSection}>
+          <ThemedText type="smallBold">Categories</ThemedText>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.categoryList}>
+            {categories.map((category) => {
+              const selected = selectedCategory === category;
+              return (
+                <Pressable
+                  key={category}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected }}
+                  onPress={() => setSelectedCategory(category)}
+                  style={({ pressed }) => [
+                    styles.categoryChip,
+                    {
+                      backgroundColor: selected ? theme.text : theme.backgroundElement,
+                      opacity: pressed ? 0.75 : 1,
+                    },
+                  ]}>
+                  <ThemedText
+                    type="smallBold"
+                    style={{ color: selected ? theme.background : theme.text }}>
+                    {category}
+                  </ThemedText>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+          <ThemedText type="small" themeColor="textSecondary">
+            {selectedCategory === 'All'
+              ? products.length
+              : products.filter((product) => product.category === selectedCategory).length}{' '}
+            products
+          </ThemedText>
+          {products
+            .filter(
+              (product) =>
+                selectedCategory === 'All' || product.category === selectedCategory
+            )
+            .map((product) => (
+              <ThemedView key={product.name} type="backgroundElement" style={styles.productCard}>
+                <ThemedView style={styles.productInfo}>
+                  <ThemedText type="smallBold">{product.name}</ThemedText>
+                  <ThemedText type="small" themeColor="textSecondary">
+                    {product.category}
+                  </ThemedText>
+                </ThemedView>
+                <ThemedText type="smallBold">{product.price}</ThemedText>
+              </ThemedView>
+            ))}
         </ThemedView>
 
         <ThemedView style={styles.sectionsWrapper}>
@@ -162,6 +228,30 @@ const styles = StyleSheet.create({
     gap: Spacing.five,
     paddingHorizontal: Spacing.four,
     paddingTop: Spacing.three,
+  },
+  productSection: {
+    gap: Spacing.two,
+    paddingHorizontal: Spacing.four,
+  },
+  categoryList: {
+    gap: Spacing.two,
+    paddingVertical: Spacing.one,
+  },
+  categoryChip: {
+    minHeight: 40,
+    justifyContent: 'center',
+    paddingHorizontal: Spacing.three,
+    borderRadius: 20,
+  },
+  productCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: Spacing.three,
+    borderRadius: Spacing.three,
+  },
+  productInfo: {
+    gap: Spacing.one,
   },
   collapsibleContent: {
     alignItems: 'center',
