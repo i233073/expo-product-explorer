@@ -23,7 +23,8 @@ const products = [
 ];
 
 export default function TabTwoScreen() {
-  const [selectedCategory, setSelectedCategory] = useState<Category>('All');
+  const [selectedCategory, setSelectedCategory]: string = useState('All');
+  //const [selectedCategory, setSelectedCategory] = useState<Category>('All');
   const safeAreaInsets = useSafeAreaInsets();
   const insets = {
     ...safeAreaInsets,
