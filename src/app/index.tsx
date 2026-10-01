@@ -37,6 +37,12 @@ export default function HomeScreen() {
           <ThemedText type="title" style={styles.title}>
             Welcome to&nbsp;Expo
           </ThemedText>
+          <ThemedText type="subtitle" style={styles.studentInfo}>
+            Name: Amna Shahzad
+          </ThemedText>
+          <ThemedText type="subtitle" style={styles.studentInfo}>
+            Roll No: i233073
+          </ThemedText>
         </ThemedView>
 
         <ThemedText type="code" style={styles.code}>
@@ -84,6 +90,9 @@ const styles = StyleSheet.create({
   },
   title: {
     textAlign: 'center',
+  },
+  studentInfo: {
+  textAlign: 'center',
   },
   code: {
     textTransform: 'uppercase',
